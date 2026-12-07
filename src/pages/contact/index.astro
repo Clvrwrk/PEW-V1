@@ -1,4 +1,5 @@
 ---
+import { SERVED_STATE_COUNT } from '../../data/officeDirectory';
 import BaseLayout from '../../components/seo/BaseLayout.astro';
 import HeroSection from '../../components/molecules/HeroSection.astro';
 import Breadcrumb from '../../components/molecules/Breadcrumb.astro';
@@ -19,7 +20,7 @@ const trustPoints = [
   'Free inspections',
   'No-obligation estimates',
   'Same-day emergency response',
-  'Serving 16 states',
+  `Serving ${SERVED_STATE_COUNT} states`,
 ];
 
 const faqs = [
@@ -37,7 +38,7 @@ const faqs = [
   },
   {
     question: "What states do you service?",
-    answer: "We operate in 16 states with physical offices in Texas, Kansas, Colorado, Georgia, Florida, North Carolina, and Missouri. Full service area on our Locations We Serve page."
+    answer: `We operate in ${SERVED_STATE_COUNT} states with physical offices in Texas, Kansas, Colorado, Georgia, Florida, North Carolina, Missouri, and Oklahoma. Full service area on our Locations We Serve page.`
   },
 ];
 ---
@@ -110,7 +111,7 @@ const faqs = [
   {/* Trust band */}
   <section class="bg-surface-inverted py-8">
     <div class="w-[90%] max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-sm font-semibold text-text-inverted">
-      <span>16 states served</span>
+      <span>{SERVED_STATE_COUNT} states served</span>
       <span class="text-text-inverted-secondary" aria-hidden="true">·</span>
       <span>BBB A+ accredited</span>
       <span class="text-text-inverted-secondary" aria-hidden="true">·</span>

@@ -115,6 +115,7 @@ export const PE_COMMERCIAL_MARKETS: AreaServedPlace[] = [
   { type: 'City', name: 'Wichita', region: 'KS' },
   { type: 'City', name: 'Kansas City', region: 'MO' },
   { type: 'City', name: 'Pensacola', region: 'FL' },
+  { type: 'City', name: 'Oklahoma City', region: 'OK' },
 ];
 
 export const DFW_MARKETS: AreaServedPlace[] = [
