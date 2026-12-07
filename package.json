@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "node ./dist/server/entry.mjs",
-    "build": "astro build && npm run audit:contrast && npm run audit:schema && npm run audit:silo && npm run audit:orphans && npm run audit:gbp-plan && npm run audit:images && npm run audit:pagebuilder",
+    "build": "astro build && npm run audit:contrast && npm run audit:schema && npm run audit:silo && npm run audit:orphans && npm run audit:gbp-plan && npm run audit:images && npm run audit:pagebuilder && npm run audit:offices",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
@@ -16,6 +16,7 @@
     "audit:gbp-plan": "node scripts/audit-gbp-url-plan.mjs",
     "audit:images": "node scripts/audit-images.mjs",
     "audit:pagebuilder": "node scripts/audit-pagebuilder.mjs",
+    "audit:offices": "node scripts/audit-offices.mjs",
     "fix:images": "node scripts/optimize-public-images.mjs",
     "preflight": "node scripts/deploy-preflight.mjs",
     "preflight:fast": "node scripts/deploy-preflight.mjs --fast",
