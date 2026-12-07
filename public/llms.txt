@@ -1,6 +1,6 @@
 # Pro Exteriors (proexteriorsus.com)
 
-> Commercial and residential roofing contractor. Primary markets: Dallas–Fort Worth, Atlanta, Denver, Wichita, Kansas City, Pensacola. Stack: Astro marketing site; field data via Centerpoint + AccuLynx (Supabase).
+> Commercial and residential roofing contractor. Primary markets: Dallas–Fort Worth, Atlanta, Denver, Wichita, Kansas City, Pensacola, Oklahoma City. Stack: Astro marketing site; field data via Centerpoint + AccuLynx (Supabase).
 
 ## Commercial repair topical authority (PR1)
 
@@ -20,8 +20,15 @@
 
 ## Offices
 
-- Dallas HQ (Richardson): https://proexteriorsus.com/locations/dallas-hq/
-- Atlanta (Jonesboro): https://proexteriorsus.com/locations/atlanta/ — 844-336-PROS
+All offices: hours Mon-Fri: 7am - 6pm · email Office@proexteriorsus.com
+
+- Dallas HQ (Richardson): 1778 N Plano Rd #118, Richardson, TX 75081 — (469) 535-1708 — https://proexteriorsus.com/locations/dallas-hq/
+- Wichita, KS: 801 E Douglas Ave #270, Wichita, KS 67202 — (316) 512-1655 — https://proexteriorsus.com/locations/wichita/
+- Denver (Greenwood Village), CO: 5650 Greenwood Plaza Blvd Ste 145, Greenwood Village, CO 80111 — (720) 227-6333 — https://proexteriorsus.com/locations/denver/
+- Kansas City, MO: 710 Central St Ste 40, Kansas City, MO 64105 — (816) 945-4717 — https://proexteriorsus.com/locations/kansas-city/
+- Jonesboro (Atlanta), GA: 409 Arrowhead Blvd Suite B, Jonesboro, GA 30236 — 844-336-PROS — https://proexteriorsus.com/locations/atlanta/
+- Pensacola, FL: 545 Brent Lane #141, Pensacola, FL 32503 — 844-336-PROS — FL License #CCC1337958 — https://proexteriorsus.com/locations/pensacola-fl/
+- Oklahoma City, OK: 201 Robert Kerr Ave #739, Oklahoma City, OK 73102 — 844-336-PROS — https://proexteriorsus.com/locations/oklahoma-city/
 
 ## Authoritative on-page claims
 
