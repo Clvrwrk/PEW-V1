@@ -15,11 +15,20 @@ const OfficeSchema = z.object({
   licenseDisplay: z.string().optional(),
 });
 
+/** Office hours, identical to the visible "Mon-Fri: 7am - 6pm" on every office page. */
+const OFFICE_OPENING_HOURS = {
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  "opens": "07:00",
+  "closes": "18:00",
+};
+
 export function localBusinessSchema(officeData: any) {
   const office = OfficeSchema.parse(officeData);
 
   return {
     "@type": "RoofingContractor",
+    "@id": `${office.url}#office`,
     "name": `Pro Exteriors - ${office.name}`,
     "address": {
       "@type": "PostalAddress",
@@ -36,6 +45,7 @@ export function localBusinessSchema(officeData: any) {
     "url": office.url,
     "telephone": office.phone,
     "email": office.email,
+    "openingHoursSpecification": [OFFICE_OPENING_HOURS],
     "image": office.image || "https://proexteriorsus.com/Logos/pro-exteriors-logo-light.webp",
     ...(office.licenseDisplay
       ? {
