@@ -1,4 +1,5 @@
 ---
+import { SERVED_STATE_COUNT } from '../data/officeDirectory';
 import BaseLayout from '../components/seo/BaseLayout.astro';
 import { websiteSchema } from '../lib/schema/WebSite';
 import { organizationSchema } from '../lib/schema/Organization';
@@ -12,8 +13,8 @@ const mainSchema = [websiteSchema(), organizationSchema()];
 ---
 
 <BaseLayout
-  title="Pro Exteriors | Commercial & Residential Roofing — 16 States"
-  description="Institutional-grade roofing for commercial procurement and dedicated care for residential homeowners across 16 states. Local crews. Engineering-grade results."
+  title={`Pro Exteriors | Commercial & Residential Roofing — ${SERVED_STATE_COUNT} States`}
+  description={`Institutional-grade roofing for commercial procurement and dedicated care for residential homeowners across ${SERVED_STATE_COUNT} states. Local crews. Engineering-grade results.`}
   canonicalPath="/"
   jsonLd={mainSchema}
 >
@@ -73,7 +74,7 @@ const mainSchema = [websiteSchema(), organizationSchema()];
         <!-- Task 21 updated subheadline -->
         <p class="text-xl md:text-2xl text-white/90 leading-relaxed max-w-2xl">
           Institutional-grade performance for commercial facilities, multifamily
-          portfolios, and residential homeowners across 16 states.
+          portfolios, and residential homeowners across {SERVED_STATE_COUNT} states.
         </p>
 
         <div class="flex flex-wrap gap-4 pt-4">
@@ -549,7 +550,7 @@ const mainSchema = [websiteSchema(), organizationSchema()];
           </div>
           <h3 class="text-lg font-bold text-stone-900 pt-3">Community</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Rooted in Texas and serving 16 states with a focus on local workforce and
+            Rooted in Texas and serving {SERVED_STATE_COUNT} states with a focus on local workforce and
             community development.
           </p>
         </div>
