@@ -6,15 +6,28 @@ import OfficeLocationsMap from '../../components/islands/OfficeLocationsMap';
 import Breadcrumb from '../../components/molecules/Breadcrumb.astro';
 import { collectionPageSchema } from '../../lib/schema/CollectionPage';
 import { breadcrumbSchema } from '../../lib/schema/BreadcrumbList';
+import {
+  MAIN_PHONE,
+  MAIN_PHONE_TEL,
+  NC_PENDING,
+  OFFICE_DIRECTORY,
+  SERVED_STATE_COUNT,
+  officeAddress,
+  officeUrl,
+} from '../../data/officeDirectory';
 
 const locations = [
-  { name: "Richardson, TX", address: "1778 N Plano Rd #118, Richardson, TX", phone: "844-336-PROS", url: "/locations/dallas-hq/", detailUrl: "/locations/dallas-hq/" },
-  { name: "Wichita, KS", address: "801 E Douglas Ave #270, Wichita, KS", phone: "844-336-PROS", url: "/locations/wichita/", detailUrl: "/locations/wichita/" },
-  { name: "Denver (Greenwood Village), CO", address: "5650 Greenwood Plaza Blvd Ste 145, Greenwood Village, CO", phone: "844-336-PROS", url: "/locations/denver/", detailUrl: "/locations/denver/" },
-  { name: "Kansas City, MO", address: "710 Central St Ste 40, Kansas City, MO", phone: "844-336-PROS", url: "/locations/kansas-city/", detailUrl: "/locations/kansas-city/" },
-  { name: "Jonesboro (Atlanta), GA", address: "409 Arrowhead Blvd Ste B, Jonesboro, GA", phone: "844-336-PROS", url: "/locations/atlanta/", detailUrl: "/locations/atlanta/" },
-  { name: "Pensacola, FL", address: "545 Brent Lane #141, Pensacola, FL 32503", phone: "844-336-PROS", url: "/locations/pensacola-fl/", detailUrl: "/locations/pensacola-fl/", license: "FL License #CCC1337958" },
-  { name: "Burlington, NC", address: "Address forthcoming", phone: "844-336-PROS", url: "/locations/burlington/" },
+  ...OFFICE_DIRECTORY.map((o) => ({
+    name: o.cardName,
+    address: officeAddress(o),
+    phone: o.phone,
+    phoneTel: o.phoneTel,
+    url: officeUrl(o),
+    detailUrl: officeUrl(o),
+    ...(o.licenseDisplay ? { license: o.licenseDisplay } : {}),
+  })),
+  // NC has no published office address yet; link the card to this hub, not a 404.
+  { name: NC_PENDING.cardName, address: NC_PENDING.address, phone: MAIN_PHONE, phoneTel: MAIN_PHONE_TEL, url: NC_PENDING.hubUrl },
 ];
 
 const faqs = [
@@ -24,7 +37,7 @@ const faqs = [
   },
   {
     question: "What states do you service?",
-    answer: "We operate in 16 states with physical offices in Texas, Kansas, Colorado, Missouri, Georgia, Florida, and North Carolina. Call 844-336-PROS or visit our contact page to confirm coverage in your area."
+    answer: `We operate in ${SERVED_STATE_COUNT} states with physical offices in Texas, Kansas, Colorado, Missouri, Georgia, Florida, North Carolina, and Oklahoma. Call 844-336-PROS or visit our contact page to confirm coverage in your area.`,
   },
   {
     question: "Do you provide emergency response outside your office markets?",
@@ -33,7 +46,7 @@ const faqs = [
 ];
 
 const mainSchema = [
-  collectionPageSchema(locations.map(l => ({ name: l.name, url: l.url })), "Pro Exteriors Locations We Serve", "Offices across the South, Midwest, and Mountain West. Licensed to serve 16 states."),
+  collectionPageSchema(locations.map(l => ({ name: l.name, url: l.url })), "Pro Exteriors Locations We Serve", `Offices across the South, Midwest, and Mountain West. Licensed to serve ${SERVED_STATE_COUNT} states.`),
   breadcrumbSchema([
     { label: "Home", href: "/" },
     { label: "Locations We Serve", href: "/locations/" }
@@ -43,7 +56,7 @@ const mainSchema = [
 
 <BaseLayout
   title="Locations We Serve | Pro Exteriors"
-  description="Pro Exteriors offices across the South, Midwest, and Mountain West. Licensed to serve 16 states — find the team closest to your property."
+  description={`Pro Exteriors offices across the South, Midwest, and Mountain West. Licensed to serve ${SERVED_STATE_COUNT} states — find the team closest to your property.`}
   canonicalPath="/locations/"
   jsonLd={mainSchema}
 >
@@ -51,7 +64,7 @@ const mainSchema = [
 
   <HeroSection
     title="Locations We Serve"
-    subtitle="Offices across the South, Midwest, and Mountain West. Licensed to serve 16 states."
+    subtitle={`Offices across the South, Midwest, and Mountain West. Licensed to serve ${SERVED_STATE_COUNT} states.`}
     primaryCta={{ label: "Call 844-336-PROS", href: "tel:+18443367767" }}
     secondaryCta={{ label: "Contact Us", href: "/contact/" }}
     image="/images/richardson-hero.webp"
@@ -124,7 +137,7 @@ const mainSchema = [
             <p class="text-sm text-text-tertiary mb-4">{loc.license}</p>
           )}
           <div class="flex flex-col gap-2">
-            <a href="tel:+18443367767" class="text-text-primary font-medium hover:underline">{loc.phone}</a>
+            <a href={loc.phoneTel} class="text-text-primary font-medium hover:underline">{loc.phone}</a>
             {'detailUrl' in loc && loc.detailUrl && (
               <a href={loc.detailUrl} class="text-sm font-semibold text-accent hover:underline">View office details</a>
             )}

@@ -49,6 +49,16 @@ import React, {
 } from "react";
 import { geoAlbersUsa, geoPath, geoCentroid } from "d3-geo";
 import { feature } from "topojson-client";
+import {
+  ACTIVE_STATES as ACTIVE_STATE_LIST,
+  LICENSED_STATES as LICENSED_STATE_LIST,
+  NC_PENDING,
+  OFFICE_DIRECTORY,
+  OFFICE_EMAIL,
+  OFFICE_HOURS,
+  SERVED_STATE_COUNT,
+  officeAddress,
+} from "../../data/officeDirectory";
 
 type OfficeType = "brick" | "satellite";
 type Tier = "active" | "licensed" | "inactive";
@@ -159,133 +169,60 @@ const FIPS_TO_NAME = {
 } as const;
 
 /* ================================================================
- * State-tier configuration
+ * State-tier configuration + office data
  * ----------------------------------------------------------------
- * ACTIVE   → states with a physical Pro Exteriors office
- * LICENSED → states Pro Exteriors services but no physical office
- *
- * Note on MO: office list shows a brick & mortar in Kansas City, MO,
- * but MO was missing from the "located in" list. Active trumps licensed
- * where there's a real office — flagged in handoff notes.
+ * Both come from src/data/officeDirectory.ts, the single source of
+ * truth shared with the office pages, /locations/ cards and footer.
  * ============================================================== */
-const ACTIVE_STATES = new Set<StateAbbr>(["TX", "KS", "CO", "GA", "NC", "MO", "FL"]);
-const LICENSED_STATES = new Set<StateAbbr>([
-  "LA", "SC", "OK", "NE", "MN", "MS", "AL", "AR", "TN", "KY",
-]);
+const ACTIVE_STATES = new Set<StateAbbr>(ACTIVE_STATE_LIST);
+const LICENSED_STATES = new Set<StateAbbr>(LICENSED_STATE_LIST);
 
-/* ================================================================
- * Office data (real lat/lng for accurate pin placement)
- * ----------------------------------------------------------------
- * type:     "brick" | "satellite"
- * Optional fields (manager, services, accreditation) render only when set.
- * ============================================================== */
+const MAP_ACCREDITATION: Record<string, Accreditation[]> = {
+  "wichita-ks": [
+    { label: "Kansas Roofing Registration", number: "18-006035" },
+    { label: "Sedgwick Contractor License", number: "BUS2025-12040" },
+    { label: "Salina Contractor License", number: "SPCR-25-0040" },
+    { label: "McPherson Contractor License", number: "831" },
+  ],
+  "kansas-city-mo": [
+    { label: "Missouri License", number: "0049369728" },
+    { label: "Kansas Roofing Registration (KC, KS side)", number: "18-006035" },
+    { label: "Kansas City, KS License", number: "OCC-012171-L" },
+  ],
+  "pensacola-fl": [
+    { label: "FL License", number: "CCC1337958", display: "FL License #CCC1337958" },
+  ],
+};
+
 const DEFAULT_OFFICES: Office[] = [
-  {
-    id: "richardson-tx",
+  ...OFFICE_DIRECTORY.map((o): Office => ({
+    id: o.mapId,
     type: "brick",
-    name: "Richardson, TX",
+    name: o.cardName,
     company: "Pro Exteriors, LLC",
-    state: "TX",
-    address: "1778 N Plano Rd #118, Richardson, TX",
-    phone: "(469) 535-1708",
-    phoneHref: "tel:+14695351708",
-    email: "Office@proexteriorsus.com",
-    hours: "Mon–Sat 7am–5pm · Sun Closed",
-    accreditation: [],
-    lat: 32.9483, lng: -96.7299,
-  },
+    state: o.state as StateAbbr,
+    address: officeAddress(o),
+    phone: o.phone,
+    phoneHref: o.phoneTel,
+    email: OFFICE_EMAIL,
+    hours: o.hours,
+    accreditation: MAP_ACCREDITATION[o.mapId] ?? [],
+    lat: o.lat,
+    lng: o.lng,
+  })),
   {
-    id: "wichita-ks",
+    id: NC_PENDING.mapId,
     type: "brick",
-    name: "Wichita, KS",
-    company: "Pro Exteriors, LLC",
-    state: "KS",
-    address: "801 E Douglas Ave #270, Wichita, KS",
-    phone: "(316) 512-1655",
-    phoneHref: "tel:+13165121655",
-    email: "Office@proexteriorsus.com",
-    hours: "Mon–Sat 7am–5pm · Sun Closed",
-    accreditation: [
-      { label: "Kansas Roofing Registration", number: "18-006035" },
-      { label: "Sedgwick Contractor License", number: "BUS2025-12040" },
-      { label: "Salina Contractor License", number: "SPCR-25-0040" },
-      { label: "McPherson Contractor License", number: "831" },
-    ],
-    lat: 37.6872, lng: -97.3301,
-  },
-  {
-    id: "denver-co",
-    type: "brick",
-    name: "Greenwood Village (Denver), CO",
-    company: "Pro Exteriors, LLC",
-    state: "CO",
-    address: "5650 Greenwood Plaza Blvd Ste 145, Greenwood Village, CO 80111",
-    phone: "(720) 227-6333",
-    phoneHref: "tel:+17202276333",
-    email: "Office@proexteriorsus.com",
-    hours: "Mon–Sat 7am–5pm · Sun Closed",
-    accreditation: [],
-    lat: 39.6172, lng: -104.8897,
-  },
-  {
-    id: "kansas-city-mo",
-    type: "brick",
-    name: "Kansas City, MO",
-    company: "Pro Exteriors, LLC",
-    state: "MO",
-    address: "710 Central St Ste 40, Kansas City, MO",
-    phone: "(816) 945-4717",
-    phoneHref: "tel:+18169454717",
-    email: "Office@proexteriorsus.com",
-    hours: "Mon–Sat 7am–5pm · Sun Closed",
-    accreditation: [
-      { label: "Missouri License", number: "0049369728" },
-      { label: "Kansas Roofing Registration (KC, KS side)", number: "18-006035" },
-      { label: "Kansas City, KS License", number: "OCC-012171-L" },
-    ],
-    lat: 39.0997, lng: -94.5786,
-  },
-  {
-    id: "jonesboro-ga",
-    type: "brick",
-    name: "Jonesboro (Atlanta), GA",
-    company: "Pro Exteriors, LLC",
-    state: "GA",
-    address: "409 Arrowhead Blvd Ste B, Jonesboro, GA 30236",
-    phone: null,
-    email: "Office@proexteriorsus.com",
-    hours: "Mon–Sat 7am–5pm · Sun Closed",
-    accreditation: [],
-    lat: 33.5749, lng: -84.3786,
-  },
-  {
-    id: "pensacola-fl",
-    type: "brick",
-    name: "Pensacola, FL",
-    company: "Pro Exteriors, LLC",
-    state: "FL",
-    address: "545 Brent Lane #141, Pensacola, FL 32503",
-    phone: "844-336-PROS",
-    phoneHref: "tel:+18443367767",
-    email: "Office@proexteriorsus.com",
-    hours: "Mon–Sat 7am–5pm · Sun Closed",
-    accreditation: [
-      { label: "FL License", number: "CCC1337958", display: "FL License #CCC1337958" },
-    ],
-    lat: 30.475, lng: -87.218,
-  },
-  {
-    id: "north-carolina",
-    type: "brick",
-    name: "North Carolina",
+    name: NC_PENDING.mapName,
     company: "Pro Exteriors, LLC",
     state: "NC",
-    address: "Statewide — office address forthcoming",
+    address: NC_PENDING.mapAddress,
     phone: null,
-    email: "Office@proexteriorsus.com",
-    hours: "Mon–Sat 7am–5pm · Sun Closed",
+    email: OFFICE_EMAIL,
+    hours: OFFICE_HOURS,
     accreditation: [],
-    lat: 35.7596, lng: -79.0193,
+    lat: NC_PENDING.lat,
+    lng: NC_PENDING.lng,
   },
 ];
 
@@ -300,7 +237,7 @@ export default function OfficeLocationsMap({
   width = 1100,
   height = 640,
   title = "Where We Work",
-  subtitle = "Headquartered in Texas. Offices across the South, Midwest, and Rockies. Licensed to serve 15 states.",
+  subtitle = `Headquartered in Texas. Offices across the South, Midwest, and Rockies. Licensed to serve ${SERVED_STATE_COUNT} states.`,
   showLegend = true,
   compact = false,
 }: OfficeLocationsMapProps) {
