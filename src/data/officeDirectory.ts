@@ -164,7 +164,7 @@ export const NC_PENDING = {
   mapName: 'North Carolina',
   cardName: 'Burlington, NC',
   address: 'Address forthcoming',
-  mapAddress: 'Statewide — office address forthcoming',
+  mapAddress: 'Statewide (office address forthcoming)',
   state: 'NC',
   lat: 35.7596,
   lng: -79.0193,

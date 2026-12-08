@@ -5,7 +5,7 @@
 ## Commercial repair topical authority (PR1)
 
 - Pillar: https://proexteriorsus.com/commercial-roofing/repair/
-- Original data: PE Commercial Roof Repair Index (aggregated service tickets, costs, failure modes — pull date 2026-11-19)
+- Original data: PE Commercial Roof Repair Index (aggregated service tickets, costs, failure modes, pull date 2026-11-19)
 - City money pages: https://proexteriorsus.com/commercial-roofing/dallas/ · https://proexteriorsus.com/commercial-roofing/atlanta/
 - System / repair routes:
   - https://proexteriorsus.com/commercial-roofing/tpo/
@@ -22,13 +22,21 @@
 
 All offices: hours Mon-Fri: 7am - 6pm · email Office@proexteriorsus.com
 
-- Dallas HQ (Richardson): 1778 N Plano Rd #118, Richardson, TX 75081 — (469) 535-1708 — https://proexteriorsus.com/locations/dallas-hq/
-- Wichita, KS: 801 E Douglas Ave #270, Wichita, KS 67202 — (316) 512-1655 — https://proexteriorsus.com/locations/wichita/
-- Denver (Greenwood Village), CO: 5650 Greenwood Plaza Blvd Ste 145, Greenwood Village, CO 80111 — (720) 227-6333 — https://proexteriorsus.com/locations/denver/
-- Kansas City, MO: 710 Central St Ste 40, Kansas City, MO 64105 — (816) 945-4717 — https://proexteriorsus.com/locations/kansas-city/
-- Jonesboro (Atlanta), GA: 409 Arrowhead Blvd Suite B, Jonesboro, GA 30236 — 844-336-PROS — https://proexteriorsus.com/locations/atlanta/
-- Pensacola, FL: 545 Brent Lane #141, Pensacola, FL 32503 — 844-336-PROS — FL License #CCC1337958 — https://proexteriorsus.com/locations/pensacola-fl/
-- Oklahoma City, OK: 201 Robert Kerr Ave #739, Oklahoma City, OK 73102 — 844-336-PROS — https://proexteriorsus.com/locations/oklahoma-city/
+- Dallas HQ (Richardson): 1778 N Plano Rd #118, Richardson, TX 75081, (469) 535-1708, https://proexteriorsus.com/locations/dallas-hq/
+- Wichita, KS: 801 E Douglas Ave #270, Wichita, KS 67202, (316) 512-1655, https://proexteriorsus.com/locations/wichita/
+- Denver (Greenwood Village), CO: 5650 Greenwood Plaza Blvd Ste 145, Greenwood Village, CO 80111, (720) 227-6333, https://proexteriorsus.com/locations/denver/
+- Kansas City, MO: 710 Central St Ste 40, Kansas City, MO 64105, (816) 945-4717, https://proexteriorsus.com/locations/kansas-city/
+- Jonesboro (Atlanta), GA: 409 Arrowhead Blvd Suite B, Jonesboro, GA 30236, 844-336-PROS, https://proexteriorsus.com/locations/atlanta/
+- Pensacola, FL: 545 Brent Lane #141, Pensacola, FL 32503, 844-336-PROS, FL License #CCC1337958, https://proexteriorsus.com/locations/pensacola-fl/
+- Oklahoma City, OK: 201 Robert Kerr Ave #739, Oklahoma City, OK 73102, 844-336-PROS, https://proexteriorsus.com/locations/oklahoma-city/
+
+## Key facts
+
+- Service area: serving 17 states. Offices in Texas, Oklahoma, Colorado, Kansas, Missouri, Georgia, and Florida.
+- Response: we call or text you back the same business day. On-site timing depends on the issue and crew availability; emergency repair coverage may vary by region.
+- Warranty: product warranty depends on the manufacturer and product line the customer chooses. Our workmanship warranty meets or exceeds each state's requirement, and we walk every customer through both.
+- Credentials: BBB A+ Accredited, Richardson Chamber member, GAF, Carlisle, Versico, and Owens Corning certified, WBE Certified, 2,500+ roofs completed.
+- Content: pages are written and reviewed by the Pro Exteriors team.
 
 ## Authoritative on-page claims
 

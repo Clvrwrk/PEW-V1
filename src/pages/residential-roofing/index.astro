@@ -28,7 +28,7 @@ import { SERVED_STATE_COUNT } from '../../data/officeDirectory';
    • Testimonial attribution — need real customer + signed release
    • All 3 case studies — need real completed projects (TX/CO/KS or substitute)
    • Final-CTA phone number — need national tracking number or per-state IVR
-   • Footer service-center — need HQ + branch list (5 states + Atlanta)
+   • Footer service-center — need HQ + branch list (office states from officeDirectory)
    • Founding-year + "2,500+ homes" stat — need confirmation from CRM
 
    ━ Analytics (CLAUDE.md §4 hard gate) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -46,7 +46,7 @@ import CtaLeadModal from '../../components/islands/CtaLeadModal';
 // Badge atom not used — danger/neutral variants don't exist; inlined as <span> in dual feature cards.
 
 /* ── Page metadata (BaseLayout enforces ≤60 title / 70–160 description) ──── */
-const title = "Residential Roofing Contractor in 5 States | Pro Exteriors";  // 59 chars
+const title = `Residential Roofing Serving ${SERVED_STATE_COUNT} States | Pro Exteriors`;
 const description = "Pro Exteriors is a residential roofing contractor across TX, CO, KS, MO, GA. Roof replacement, storm damage repair, hail-belt expertise, GAF Master Elite.";  // 156 chars
 const canonicalPath = "/residential-roofing/";
 
@@ -116,39 +116,39 @@ const jsonLd = [
  */
 const serviceGrid = [
   // ── Tier 1: Emergency / Transactional ────────────────────────────────────
-  { id: "roof-replacement",         title: "Roof Replacement",          href: "/residential-roofing/replacement/",         body: "Full residential roof replacement — tear-off, decking inspection, new underlayment, material installation, and cleanup. We install GAF, Owens Corning, and specialty systems including metal and tile. Every replacement includes a line-item estimate before a single nail goes in.", anchor: "residential roof replacement", img: "/images/clients/residential/res-2.webp", alt: "Pro Exteriors crew completing a full residential roof replacement — new architectural shingles being laid on a Texas home" },
-  { id: "storm-damage-repair",      title: "Storm Damage Repair",       href: "/residential-roofing/storm-damage/",      body: "Hail, wind, and falling debris cause damage that isn't always visible from the ground. We inspect, document, and repair storm-damaged residential roofs across all five states. Insurance claim coordination is part of the job — we meet the adjuster on your behalf and handle the supplement process.", anchor: "storm damage roof repair", img: "/images/clients/residential/res-3.webp", alt: "Pro Exteriors inspector documenting storm hail damage on a residential roof, close-up on dented shingle" },
-  { id: "hail-damage-repair",       title: "Hail Damage Repair",        href: "/residential-roofing/storm-damage/",       body: "Hail damage is often invisible to the homeowner but material to the insurance carrier. We document impact patterns with photos, thermal imaging where applicable, and manufacturer impact-test data — the documentation package that gets claims approved rather than denied. Specialist crews across TX, CO, KS, MO, and GA.", anchor: "hail damage roof repair", img: "/images/clients/residential/res-3.webp", alt: "Close-up of hail impact marks on asphalt shingles — bruising and granule loss pattern documented by Pro Exteriors inspector" },
-  { id: "insurance-claim",          title: "Insurance Claim Assistance", href: "/contact/residential/inspection/", body: "We handle the documentation, adjuster meetings, and supplement filings that determine how much your carrier pays. Not as an upsell — as part of the project. RCV vs. ACV policy differences, depreciation holds, and code-upgrade coverage are all inside our workflow.", anchor: "insurance claim assistance for roof damage", img: "/images/clients/residential/res-4.webp", alt: "Pro Exteriors project manager reviewing roofing insurance claim documents with a homeowner" },
-  { id: "tarp-installation",        title: "Emergency Tarping",         href: "/residential-roofing/emergency/",        body: "When a storm tears off shingles or a tree hits the roof, the clock starts. We deploy emergency tarping crews from each of our five state markets — the tarp goes on first, the full assessment follows, and you get written documentation the same day. Active leak, active storm, or post-storm standby.", anchor: "emergency roof tarp installation", img: "/images/clients/residential/res-tarp.webp", alt: "Blue emergency tarp secured with boards over a storm-damaged residential asphalt-shingle roof — in-progress emergency response" },
+  { id: "roof-replacement",         title: "Roof Replacement",          href: "/residential-roofing/replacement/",         body: "Full residential roof replacement: tear-off, decking inspection, new underlayment, material installation, and cleanup. We install GAF, Owens Corning, and specialty systems including metal and tile. Every replacement includes a line-item estimate before a single nail goes in.", anchor: "residential roof replacement", img: "/images/clients/residential/res-2.webp", alt: "Pro Exteriors crew completing a full residential roof replacement, new architectural shingles being laid on a Texas home" },
+  { id: "storm-damage-repair",      title: "Storm Damage Repair",       href: "/residential-roofing/storm-damage/",      body: "Hail, wind, and falling debris cause damage that isn't always visible from the ground. We inspect, document, and repair storm-damaged residential roofs, serving 17 states. Insurance claim coordination is part of the job. We meet the adjuster on your behalf and handle the supplement process.", anchor: "storm damage roof repair", img: "/images/clients/residential/res-3.webp", alt: "Pro Exteriors inspector documenting storm hail damage on a residential roof, close-up on dented shingle" },
+  { id: "hail-damage-repair",       title: "Hail Damage Repair",        href: "/residential-roofing/storm-damage/",       body: "Hail damage is often invisible to the homeowner but material to the insurance carrier. We document impact patterns with photos, thermal imaging where applicable, and manufacturer impact-test data, the documentation package that gets claims approved rather than denied. Specialist crews across TX, CO, KS, MO, and GA.", anchor: "hail damage roof repair", img: "/images/clients/residential/res-3.webp", alt: "Close-up of hail impact marks on asphalt shingles, bruising and granule loss pattern documented by Pro Exteriors inspector" },
+  { id: "insurance-claim",          title: "Insurance Claim Assistance", href: "/contact/residential/inspection/", body: "We handle the documentation, adjuster meetings, and supplement filings that determine how much your carrier pays. Not as an upsell, but as part of the project. RCV vs. ACV policy differences, depreciation holds, and code-upgrade coverage are all inside our workflow.", anchor: "insurance claim assistance for roof damage", img: "/images/clients/residential/res-4.webp", alt: "Pro Exteriors project manager reviewing roofing insurance claim documents with a homeowner" },
+  { id: "tarp-installation",        title: "Emergency Tarping",         href: "/residential-roofing/emergency/",        body: "When a storm tears off shingles or a tree hits the roof, the clock starts. We deploy emergency tarping crews from our regional offices (coverage may vary by region). The tarp goes on first, the full assessment follows, and you get written documentation the same day. Active leak, active storm, or post-storm standby.", anchor: "emergency roof tarp installation", img: "/images/clients/residential/res-tarp.webp", alt: "Blue emergency tarp secured with boards over a storm-damaged residential asphalt-shingle roof, in-progress emergency response" },
   // ── Tier 2: Material / Upgrade ───────────────────────────────────────────
-  { id: "asphalt-shingles",         title: "Asphalt Shingles",          href: "/residential-roofing/asphalt-shingles/",         body: "The most-installed residential roofing material in North America and the right answer for the majority of homes we touch. We install GAF and Owens Corning architectural shingles with the manufacturer's full warranty paperwork attached — not a builder-grade three-tab pretending to be premium. Class 4 impact-rated upgrade available in hail-belt markets like Wichita and Denver.", anchor: "asphalt shingle roofing systems", img: "/images/clients/residential/res-6.webp", alt: "Close-up of properly installed architectural asphalt shingles on a residential roof, showing exposure pattern and ridge cap detail" },
-  { id: "metal-roofing",            title: "Metal Roofing",             href: "/residential-roofing/metal/",            body: "Standing-seam metal is the highest-performing residential roof we install — energy-efficient, hail-resistant, with a 50-year service life that outlasts most homeowners' time in the house. Premium upfront, but the math works on a long-tenure home in a high-hail market. We install Galvalume, painted steel, and copper.", anchor: "metal roofing for homes", img: "/images/clients/residential/res-metal.webp", alt: "Standing-seam metal roof on a residential home, raised rib detail catching afternoon light" },
-  { id: "tile-clay",                title: "Tile & Clay",               href: "/residential-roofing/asphalt-shingles/",        body: "Mediterranean and Spanish-tile aesthetics, fireproof construction, and a service life that can exceed 75 years on the right structural deck. Tile is heavy — we verify the framing carries the load before we quote. Common in upscale residential builds across our Texas and Atlanta markets.", anchor: "tile and clay roofing options", img: "/images/clients/residential/res-tile.webp", alt: "Spanish clay tile residential roof with detailed flashing at the ridge" },
-  { id: "natural-slate",            title: "Natural Slate",             href: "/residential-roofing/asphalt-shingles/",            body: "The top of the residential roofing material pyramid. Quarried slate roofs routinely outlive the home around them. Cost matches longevity — slate is a generational investment, not a 15-year decision. We're certified to install Vermont, Pennsylvania, and Spanish slate.", anchor: "natural slate installation", img: "/images/clients/residential/res-slate.webp", alt: "Natural slate residential roof, varied gray tones, in late-day sunlight" },
-  { id: "gutters",                  title: "Gutters",                   href: "/contact/residential/inspection/",         body: "Seamless aluminum gutter systems sized for actual residential roof pitch and rainfall load. We install five-inch standard and six-inch oversized systems, with leaf guards and downspout extensions engineered to handle the storm runoff in any of our markets — from Texas summer downpours to Kansas spring squalls.", anchor: "seamless gutter systems", img: "/images/clients/residential/res-gutters.webp", alt: "Newly installed seamless aluminum gutter on a residential home, downspout detail visible" },
-  { id: "siding",                   title: "Siding",                    href: "/contact/residential/inspection/",                   body: "Fiber-cement and vinyl siding in coordinated colors and profiles — often quoted alongside roof replacement on storm-damage jobs because the same hailstorm that damages a roof usually damages the siding too. We bundle the work and the insurance documentation rather than asking the homeowner to manage two contractors. We install LP Building Solutions, James Hardie, and CertainTeed siding systems.", anchor: "fiber-cement and vinyl siding", img: "/images/clients/residential/res-siding.webp", alt: "Fiber-cement siding installation on a residential exterior, board-and-batten profile detail" },
+  { id: "asphalt-shingles",         title: "Asphalt Shingles",          href: "/residential-roofing/asphalt-shingles/",         body: "The most-installed residential roofing material in North America and the right answer for the majority of homes we touch. We install GAF and Owens Corning architectural shingles with the manufacturer's full warranty paperwork attached, not a builder-grade three-tab pretending to be premium. Class 4 impact-rated upgrade available in hail-belt markets like Wichita and Denver.", anchor: "asphalt shingle roofing systems", img: "/images/clients/residential/res-6.webp", alt: "Close-up of properly installed architectural asphalt shingles on a residential roof, showing exposure pattern and ridge cap detail" },
+  { id: "metal-roofing",            title: "Metal Roofing",             href: "/residential-roofing/metal/",            body: "Standing-seam metal is the highest-performing residential roof we install: energy-efficient, hail-resistant, with a 50-year service life that outlasts most homeowners' time in the house. Premium upfront, but the math works on a long-tenure home in a high-hail market. We install Galvalume, painted steel, and copper.", anchor: "metal roofing for homes", img: "/images/clients/residential/res-metal.webp", alt: "Standing-seam metal roof on a residential home, raised rib detail catching afternoon light" },
+  { id: "tile-clay",                title: "Tile & Clay",               href: "/residential-roofing/asphalt-shingles/",        body: "Mediterranean and Spanish-tile aesthetics, fireproof construction, and a service life that can exceed 75 years on the right structural deck. Tile is heavy. We verify the framing carries the load before we quote. Common in upscale residential builds across our Texas and Atlanta markets.", anchor: "tile and clay roofing options", img: "/images/clients/residential/res-tile.webp", alt: "Spanish clay tile residential roof with detailed flashing at the ridge" },
+  { id: "natural-slate",            title: "Natural Slate",             href: "/residential-roofing/asphalt-shingles/",            body: "The top of the residential roofing material pyramid. Quarried slate roofs routinely outlive the home around them. Cost matches longevity. Slate is a generational investment, not a 15-year decision. We're certified to install Vermont, Pennsylvania, and Spanish slate.", anchor: "natural slate installation", img: "/images/clients/residential/res-slate.webp", alt: "Natural slate residential roof, varied gray tones, in late-day sunlight" },
+  { id: "gutters",                  title: "Gutters",                   href: "/contact/residential/inspection/",         body: "Seamless aluminum gutter systems sized for actual residential roof pitch and rainfall load. We install five-inch standard and six-inch oversized systems, with leaf guards and downspout extensions engineered to handle the storm runoff in any of our markets, from Texas summer downpours to Kansas spring squalls.", anchor: "seamless gutter systems", img: "/images/clients/residential/res-gutters.webp", alt: "Newly installed seamless aluminum gutter on a residential home, downspout detail visible" },
+  { id: "siding",                   title: "Siding",                    href: "/contact/residential/inspection/",                   body: "Fiber-cement and vinyl siding in coordinated colors and profiles, often quoted alongside roof replacement on storm-damage jobs because the same hailstorm that damages a roof usually damages the siding too. We bundle the work and the insurance documentation rather than asking the homeowner to manage two contractors. We install LP Building Solutions, James Hardie, and CertainTeed siding systems.", anchor: "fiber-cement and vinyl siding", img: "/images/clients/residential/res-siding.webp", alt: "Fiber-cement siding installation on a residential exterior, board-and-batten profile detail" },
 ];
 
 const processSteps = [
   { num: 1, icon: "search",        title: "Free inspection",     body: "Twenty-one-point check of the roof, attic ventilation, flashing, and gutter system. Photo and video documentation we share with you the same day." },
-  { num: 2, icon: "clipboard",     title: "Detailed proposal",   body: "Line-item estimate covering materials, labor, decking allowance, and disposal. No surprise change orders mid-project — if we find decking damage, we bring photos and a price, then you decide." },
-  { num: 3, icon: "wrench",        title: "Expert installation", body: "Manufacturer-certified installation methods on every job — Malarkey, Atlas, GAF, TAMKO, and CertainTeed. Our crews, not subcontractors." },
-  { num: 4, icon: "shield-check",  title: "Warranty & follow-up",body: "Five-year workmanship warranty, manufacturer warranty registered in your name, and accountability long after the project is complete." },
+  { num: 2, icon: "clipboard",     title: "Detailed proposal",   body: "Line-item estimate covering materials, labor, decking allowance, and disposal. No surprise change orders mid-project: if we find decking damage, we bring photos and a price, then you decide." },
+  { num: 3, icon: "wrench",        title: "Expert installation", body: "Manufacturer-certified installation methods on every job (Malarkey, Atlas, GAF, TAMKO, and CertainTeed). We use both our own crews and subcontracted crews." },
+  { num: 4, icon: "shield-check",  title: "Warranty & follow-up",body: "Workmanship warranty that meets or exceeds your state's requirement, manufacturer warranty registered in your name, and accountability long after the project is complete." },
 ];
 
 const caseStudies = [
-  { state: "TEXAS",    title: "Storm restoration on a 4,200 sq ft DFW home",         quote: "The process was seamless. They fought for every dollar from our insurance carrier and the project manager kept us posted with photos every day of the install.", href: "/projects/", img: "/images/clients/residential/res-1.webp", alt: "Completed residential roof restoration on a Texas suburban home, after a hail storm — two-story brick exterior with new architectural shingles" },
+  { state: "TEXAS",    title: "Storm restoration on a 4,200 sq ft DFW home",         quote: "The process was seamless. They fought for every dollar from our insurance carrier and the project manager kept us posted with photos every day of the install.", href: "/projects/", img: "/images/clients/residential/res-1.webp", alt: "Completed residential roof restoration on a Texas suburban home, after a hail storm, two-story brick exterior with new architectural shingles" },
   { state: "COLORADO", title: "Standing-seam metal upgrade in the Denver foothills", quote: "Energy bills dropped about 20% the first summer. The standing-seam finish looks better than I expected and it should outlast our mortgage.",                                   href: "/projects/",                             img: "/images/clients/residential/res-7.webp", alt: "Standing-seam metal residential roof on a Colorado mountain-foothills home, late afternoon" },
   { state: "KANSAS",   title: "Class 4 impact-rated replacement after a Wichita hail event", quote: "Our insurance approved the Class 4 upgrade because of how Pro Exteriors documented the original damage. The premium discount almost covers the difference.",                  href: "/projects/",                             img: "/images/clients/residential/res-3.webp", alt: "Class 4 impact-rated architectural shingle residential roof on a Wichita Kansas home, completed after hail damage" },
 ];
 
 const faqItems = [
   { question: "How long does a roof replacement typically take?", answer: "A standard single-family residential roof replacement runs one to two days for the install, assuming no structural decking repair is needed. Permit issuance adds one to five business days depending on the municipality. Total project timeline from signed contract to final inspection is typically seven to fourteen days, weather permitting. We schedule around forecasted rain windows and communicate any delay the same day it surfaces. For the deeper timing breakdown, see our guide on the <a href=\"/blog/best-time-of-year-to-replace-your-roof\">best time of year to schedule a roof replacement</a>." },
-  { question: "Will my insurance cover a new roof after a hail storm?", answer: "Coverage depends on your policy type — RCV (replacement cost value) pays the full replacement minus your deductible, ACV (actual cash value) depreciates the payout based on roof age. Either way, document damage immediately after a storm; most carriers enforce a one-year filing window and some enforce 180 days. We handle insurance documentation, adjuster meetings, and supplement filings as part of the project — not as an upsell. Hail damage repair claims are the single most common residential job we run across Texas, Kansas, and Colorado." },
-  { question: "Do you provide a warranty on your work?", answer: "Two warranties on every job. The manufacturer warranty is registered in the homeowner's name and covers the materials — we're certified with Malarkey, Atlas, GAF, TAMKO, and CertainTeed, which lets us offer enhanced and extended manufacturer-backed coverage many contractors cannot. The Pro Exteriors workmanship warranty is a five-year warranty covering installation performed to manufacturer specifications, proper flashing and system integration, and accountability long after the project is complete." },
+  { question: "Will my insurance cover a new roof after a hail storm?", answer: "Coverage depends on your policy type: RCV (replacement cost value) pays the full replacement minus your deductible, ACV (actual cash value) depreciates the payout based on roof age. Either way, document damage immediately after a storm; most carriers enforce a one-year filing window and some enforce 180 days. We handle insurance documentation, adjuster meetings, and supplement filings as part of the project, not as an upsell. Hail damage repair claims are the single most common residential job we run across Texas, Kansas, and Colorado." },
+  { question: "Do you provide a warranty on your work?", answer: "Two warranties on every job. The manufacturer warranty is registered in the homeowner's name and covers the materials. We're certified with Malarkey, Atlas, GAF, TAMKO, and CertainTeed, which lets us offer enhanced and extended manufacturer-backed coverage many contractors cannot. The product warranty depends on the manufacturer and product line you pick. The Pro Exteriors workmanship warranty meets or exceeds your state's requirement and covers installation performed to manufacturer specifications, proper flashing, and system integration. We walk you through both before you sign." },
   { question: "Should I repair or replace my roof?", answer: "Three deciding factors: roof age, damage pattern, and shingle granule loss. A roof under ten years old with isolated damage is usually a repair candidate. A roof over twenty years old with widespread granule loss, multiple leak points, or hail hits across more than 30% of the field is typically a replacement. The free inspection and photo report give you the answer in writing, not as a sales pitch. For the deeper diagnostic, read our guide to <a href=\"/blog/should-you-repair-or-replace-your-roof/\">deciding whether to repair or replace your roof</a>." },
-  { question: "What's the difference between a residential roofing contractor and a 'storm chaser'?", answer: "A residential roofing contractor maintains a permanent local presence — physical office, in-state license, named project manager, warranty you can call on a year from now. A storm chaser flies in from another state after a major storm, maximizes door-knock volume in the affected zip codes, subcontracts the install to whoever is available, and is gone before the warranty matures. Pro Exteriors operates from brick-and-mortar offices in TX, CO, KS, MO, GA, and FL — the crew that installs your roof works for Pro Exteriors, not for a labor broker." },
+  { question: "How does Pro Exteriors work after a major storm?", answer: "Pro Exteriors keeps brick-and-mortar offices in TX, OK, CO, KS, MO, GA, and FL, and our crews stay local to each market. After a major storm, sales teams travel in to support the local office. Work is done by internal crews and subcontracted crews, and a Pro Exteriors project team stays with you from insurance coordination to the final walk-through, so you have someone to call on the warranty later." },
 ];
 ---
 
@@ -166,7 +166,7 @@ const faqItems = [
     <section
       class="relative isolate overflow-hidden text-white"
       style="min-height: 870px; background-color: var(--color-surface-dark, #0f172a);"
-      aria-label="Residential roofing — Pro Exteriors"
+      aria-label="Residential roofing, Pro Exteriors"
     >
       <div class="absolute inset-0 -z-10">
         {/* IMAGE: hero-residential — [REPRESENTATIVE — NOT YET SOURCED] */}
@@ -190,7 +190,7 @@ const faqItems = [
         <p class="mt-4 text-sm font-bold uppercase tracking-widest text-white/70">RESIDENTIAL ROOFING · TX · CO · KS · MO · GA</p>
         <h1 class="mt-6 text-5xl lg:text-7xl font-black leading-[1.05] max-w-3xl">Residential Roofing Contractor</h1>
         <p class="mt-6 max-w-2xl text-xl lg:text-2xl text-slate-300 leading-relaxed">
-          Emergency storm response one day, premium roof replacement the next. We're a residential roofing company that operates across five states with our own crews — never subcontracted, never out-of-state storm chasers — and the receipts to back every claim on this page.
+          Emergency storm response one day, premium roof replacement the next. We're a residential roofing company with local crews, internal and subcontracted, and sales teams who support the local office when a storm hits.
         </p>
         <div class="mt-10 flex flex-col sm:flex-row gap-4">
           {/* CTAs open the dynamic popup intake (CtaLeadModal). Emergency = service
@@ -206,7 +206,7 @@ const faqItems = [
             ctaId="residential-pillar-hero-emergency"
             source="Website – Residential Emergency CTA"
             heading="Report your roof emergency"
-            subheading="Tell us what's happening and how to reach you — we deploy from each of our five state markets."
+            subheading="Tell us what's happening and how to reach you. We call or text you back the same business day."
             collectAddress={true}
             collectNote={true}
           />
@@ -254,7 +254,7 @@ const faqItems = [
             <dt>
               <img
                 src="/Logos/pro-ministries-logo-reverse.webp"
-                alt="Pro Ministries — a faith-based organization"
+                alt="Pro Ministries, a faith-based organization"
                 class="h-16 w-auto mx-auto"
                 loading="lazy"
               />
@@ -300,12 +300,12 @@ const faqItems = [
       <div class="mx-auto max-w-screen-xl px-6 lg:px-8 grid gap-6 md:grid-cols-2">
         {/* Emergency card */}
         <article class="relative overflow-hidden rounded-xl min-h-[500px] flex items-end p-8 text-white isolate">
-          <img src="/images/clients/residential/res-5.webp" alt="Real Pro Exteriors crew installing a blue tarp on a storm-damaged residential roof — gritty, in-progress, not staged" class="absolute inset-0 w-full h-full object-cover -z-10" loading="lazy" />
+          <img src="/images/clients/residential/res-5.webp" alt="Real Pro Exteriors crew installing a blue tarp on a storm-damaged residential roof: gritty, in-progress, not staged" class="absolute inset-0 w-full h-full object-cover -z-10" loading="lazy" />
           <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/80 to-black/45"></div>
           <div>
             <span class="inline-flex items-center px-3 py-1 rounded text-xs font-bold bg-red-700 text-white uppercase tracking-wide">URGENT RESPONSE</span>
-            <h2 class="mt-4 text-3xl font-black leading-tight">Roof damage? We're on it in 48 hours.</h2>
-            <p class="mt-4 max-w-md text-base text-slate-200">Storm hits, roof leaks, deductible just doubled. Our emergency roof repair crews are deployed from each of our five state markets — Texas, Colorado, Kansas, Missouri, and Georgia — so the response time isn't contingent on a truck driving in from somewhere else. <a href="/residential-roofing/emergency/" class="underline decoration-white/40 hover:decoration-white">Tarp installation</a> happens first, full assessment follows, insurance documentation comes with us in the door.</p>
+            <h2 class="mt-4 text-3xl font-black leading-tight">Roof damage? We'll call you back the same business day.</h2>
+            <p class="mt-4 max-w-md text-base text-slate-200">Storm hits, roof leaks, deductible just doubled. Our emergency roof repair crews are based in our regional offices across Texas, Oklahoma, Colorado, Kansas, Missouri, Georgia, and Florida, so help isn't waiting on a truck driving in from somewhere else. Coverage may vary by region. <a href="/residential-roofing/emergency/" class="underline decoration-white/40 hover:decoration-white">Tarp installation</a> happens first, full assessment follows, insurance documentation comes with us in the door.</p>
             <a href="/contact/emergency/?intent=emergency&source=residential-pillar-emergency-card"
                class="mt-6 inline-flex items-center gap-2 text-base font-bold text-white hover:underline"
                data-event-name="cta_click"
@@ -319,12 +319,12 @@ const faqItems = [
 
         {/* Premium card */}
         <article class="relative overflow-hidden rounded-xl min-h-[500px] flex items-end p-8 text-white isolate">
-          <img src="/images/clients/residential/res-2.webp" alt="Real Pro Exteriors completed residential project — modern home exterior with new architectural shingles, sun on the roof line" class="absolute inset-0 w-full h-full object-cover -z-10" loading="lazy" />
+          <img src="/images/clients/residential/res-2.webp" alt="Real Pro Exteriors completed residential project, modern home exterior with new architectural shingles, sun on the roof line" class="absolute inset-0 w-full h-full object-cover -z-10" loading="lazy" />
           <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/80 to-black/45"></div>
           <div>
             <span class="inline-flex items-center px-3 py-1 rounded text-xs font-bold bg-slate-900 text-white uppercase tracking-wide">PREMIUM UPGRADE</span>
             <h2 class="mt-4 text-3xl font-black leading-tight">Planning your dream roof</h2>
-            <p class="mt-4 max-w-md text-base text-slate-200">The other half of residential roofing is the planned project — the twenty-year-old shingles you've been watching, the tile-to-metal conversion you've been pricing, the architectural shingle upgrade your HOA finally approved. We bring the same crews, the same warranties, and the same transparent pricing to the planned side as the emergency side.</p>
+            <p class="mt-4 max-w-md text-base text-slate-200">The other half of residential roofing is the planned project: the twenty-year-old shingles you've been watching, the tile-to-metal conversion you've been pricing, the architectural shingle upgrade your HOA finally approved. We bring the same crews, the same warranties, and the same transparent pricing to the planned side as the emergency side.</p>
             <a href="/residential-roofing/asphalt-shingles/"
                class="mt-6 inline-flex items-center gap-2 text-base font-bold text-white hover:underline"
                data-event-name="cta_click"
@@ -343,7 +343,7 @@ const faqItems = [
       <div class="mx-auto max-w-screen-xl px-6 lg:px-8">
         <header class="text-center max-w-2xl mx-auto">
           <h2 class="text-4xl font-black text-slate-900">Residential Roofing Services</h2>
-          <p class="mt-4 text-lg text-slate-600">Emergency storm response, insurance claim management, and premium material upgrades — one residential roofing contractor accountable for all of it. Manufacturer-certified installation and crews that have worked every climate from the Texas heat to a Colorado high-wind belt to a Georgia humidity cycle.</p>
+          <p class="mt-4 text-lg text-slate-600">Emergency storm response, insurance claim management, and premium material upgrades. One residential roofing contractor accountable for all of it. Manufacturer-certified installation and crews that have worked every climate from the Texas heat to a Colorado high-wind belt to a Georgia humidity cycle.</p>
         </header>
         <ul class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
           {/* Pass-through links intentionally removed 2026-05-29 (Chris): per-service pages
@@ -375,19 +375,19 @@ const faqItems = [
         </p>
         <ul class="flex flex-wrap justify-center gap-4 items-center" role="list">
           <li class="bg-white rounded-lg p-4 flex items-center justify-center h-20 w-36">
-            <img src="/images/partners/malarkeylogo.webp" alt="Malarkey Roofing Products — certified Elite installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
+            <img src="/images/partners/malarkeylogo.webp" alt="Malarkey Roofing Products, certified Elite installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
           </li>
           <li class="bg-white rounded-lg p-4 flex items-center justify-center h-20 w-36">
-            <img src="/images/partners/159-1591039_atlas-roofing-atlas-roofing-corporation-clipart.webp" alt="Atlas Roofing Corporation — certified installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
+            <img src="/images/partners/159-1591039_atlas-roofing-atlas-roofing-corporation-clipart.webp" alt="Atlas Roofing Corporation, certified installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
           </li>
           <li class="bg-white rounded-lg p-4 flex items-center justify-center h-20 w-36">
-            <img src="/images/partners/GAF-Logo_800x400.webp" alt="GAF — certified installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
+            <img src="/images/partners/GAF-Logo_800x400.webp" alt="GAF, certified installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
           </li>
           <li class="bg-white rounded-lg p-4 flex items-center justify-center h-20 w-36">
-            <img src="/images/partners/tamko-logo-png-transparent.webp" alt="TAMKO — certified installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
+            <img src="/images/partners/tamko-logo-png-transparent.webp" alt="TAMKO, certified installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
           </li>
           <li class="bg-white rounded-lg p-4 flex items-center justify-center h-20 w-36">
-            <img src="/images/partners/Certainteed_logo_PNG7.webp" alt="CertainTeed — certified installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
+            <img src="/images/partners/Certainteed_logo_PNG7.webp" alt="CertainTeed, certified installer" class="max-h-12 max-w-full object-contain" loading="lazy" />
           </li>
         </ul>
       </div>
@@ -397,9 +397,9 @@ const faqItems = [
     <section aria-label="Local experts proof block" class="py-24 bg-white">
       <div class="mx-auto max-w-screen-xl px-6 lg:px-8 grid gap-12 lg:grid-cols-2 items-start">
         <div>
-          <h2 class="text-4xl font-black text-slate-900">Local across five states. Not "storm chasers."</h2>
+          <h2 class="text-4xl font-black text-slate-900">Local offices. Local crews in each market we serve.</h2>
           <p class="mt-6 text-lg text-slate-600 leading-relaxed">The week after a hail storm, every homeowner in the affected zip codes gets a knock on the door from a contractor that arrived from out of state with a magnetic sign on the truck. Six months later, when the roof leaks, the truck is gone. We've watched it happen in every market we serve.</p>
-          <p class="mt-4 text-lg text-slate-600 leading-relaxed">Pro Exteriors is the opposite of that pattern. We have brick-and-mortar offices in Richardson TX, Greenwood Village CO, Wichita KS, Kansas City MO, Jonesboro GA serving metro Atlanta, Pensacola FL for the Florida Panhandle, and Oklahoma City OK. We're licensed to operate as a residential roofing contractor in {SERVED_STATE_COUNT} states. The crew that installs your roof lives within driving distance of your house and is accountable to you when something needs follow-up — not via a 1-800 number that routes to whichever subcontractor is currently available. <a href="/locations/" class="text-red-700 font-bold hover:underline">See all service areas</a>.</p>
+          <p class="mt-4 text-lg text-slate-600 leading-relaxed">Pro Exteriors is the opposite of that pattern. We have brick-and-mortar offices in Richardson TX, Greenwood Village CO, Wichita KS, Kansas City MO, Jonesboro GA serving metro Atlanta, Pensacola FL for the Florida Panhandle, and Oklahoma City OK. We're licensed to operate as a residential roofing contractor in {SERVED_STATE_COUNT} states. The crews who install your roof stay local to the market, whether they are internal or subcontracted, and a Pro Exteriors project team stays accountable when something needs follow-up. <a href="/locations/" class="text-red-700 font-bold hover:underline">See all service areas</a>.</p>
           <dl class="mt-8 grid grid-cols-2 gap-8">
             <div>
               <dt class="sr-only">Year founded</dt>
@@ -424,7 +424,7 @@ const faqItems = [
       <div class="mx-auto max-w-screen-xl px-6 lg:px-8">
         <header class="text-center max-w-2xl mx-auto">
           <h2 class="text-4xl font-black text-white">Our seamless process</h2>
-          <p class="mt-4 text-base text-slate-400">From the first call to the final inspection, the same project manager owns your job from start to finish.</p>
+          <p class="mt-4 text-base text-slate-400">From the first call to the final walk-through, a Pro Exteriors project team stays with your job.</p>
         </header>
         <ol class="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 relative" role="list">
           <div aria-hidden="true" class="hidden lg:block absolute top-8 left-16 right-16 h-px bg-slate-700"></div>
@@ -464,7 +464,7 @@ const faqItems = [
     {/* ══════ TRANSPARENT PRICING & FINANCING ══════════════════════════════ */}
     <section aria-label="Transparent pricing and financing" class="bg-stone-100 py-24">
       <div class="mx-auto max-w-screen-xl px-6 lg:px-8 grid gap-12 lg:grid-cols-2 items-center">
-        <img src="/images/clients/residential/res-2.webp" alt="Pro Exteriors estimate document on a desk next to a roofing material sample and pen — representative of the line-item estimate process" class="rounded-xl shadow-md w-full max-w-lg justify-self-center" loading="lazy" />
+        <img src="/images/clients/residential/res-2.webp" alt="Pro Exteriors estimate document on a desk next to a roofing material sample and pen, representative of the line-item estimate process" class="rounded-xl shadow-md w-full max-w-lg justify-self-center" loading="lazy" />
         <div>
           <h2 class="text-4xl font-black text-slate-900">Transparent pricing and honest financing</h2>
           <p class="mt-6 text-lg text-slate-600 leading-relaxed">Roofing has a reputation for surprise change orders and inflated insurance billing. We don't run that play. Every estimate is built from satellite imaging plus a physical roof measurement, every line item is itemized in the proposal, and every invoice matches the proposal unless decking damage appears mid-project.</p>
@@ -472,7 +472,7 @@ const faqItems = [
           <ul class="mt-8 space-y-3" role="list">
             <li class="flex items-center gap-3"><Icon name="check-circle" class="w-5 h-5 text-emerald-600" /> Low interest financing options through approved lenders</li>
             <li class="flex items-center gap-3"><Icon name="check-circle" class="w-5 h-5 text-emerald-600" /> Insurance deductible assistance on qualifying storm claims</li>
-            <li class="flex items-center gap-3"><Icon name="check-circle" class="w-5 h-5 text-emerald-600" /> Detailed line-item estimates — no surprise change orders</li>
+            <li class="flex items-center gap-3"><Icon name="check-circle" class="w-5 h-5 text-emerald-600" /> Detailed line-item estimates, no surprise change orders</li>
           </ul>
           <div class="mt-8">
             <CtaLeadModal
@@ -497,7 +497,7 @@ const faqItems = [
       <div class="mx-auto max-w-2xl px-6 lg:px-8">
         <header class="text-center">
           <h2 class="text-4xl font-black text-slate-900">Residential roofing FAQ</h2>
-          <p class="mt-4 text-base text-slate-600">Five questions homeowners across our five states ask the most.</p>
+          <p class="mt-4 text-base text-slate-600">Five questions homeowners ask us most, serving {SERVED_STATE_COUNT} states.</p>
         </header>
         <FAQ faqs={faqItems} class="mt-12" />
       </div>

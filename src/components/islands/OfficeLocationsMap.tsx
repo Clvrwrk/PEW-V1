@@ -365,7 +365,7 @@ export default function OfficeLocationsMap({
             aria-label="Map of the United States showing Pro Exteriors office locations and service areas"
             style={styles.svg}
           >
-            <title>Pro Exteriors — US Office Locations</title>
+            <title>Pro Exteriors: US Office Locations</title>
 
             <defs>
               <filter id="pe-lift" x="-20%" y="-20%" width="140%" height="140%">
@@ -402,7 +402,7 @@ export default function OfficeLocationsMap({
                       role={tier === "active" ? "button" : undefined}
                       aria-label={
                         isInteractive
-                          ? `${FIPS_TO_NAME[abbr]} — ${tier === "active" ? "active office location. Press Enter to view office details." : "service area, licensed to work."}`
+                          ? `${FIPS_TO_NAME[abbr]}, ${tier === "active" ? "active office location. Press Enter to view office details." : "service area, licensed to work."}`
                           : undefined
                       }
                       onMouseEnter={() => isInteractive && setHoveredStateAbbr(abbr)}
@@ -472,7 +472,7 @@ export default function OfficeLocationsMap({
                       tabIndex={0}
                       role="button"
                       aria-label={
-                        `${office.name} — ${office.type === "brick" ? "brick and mortar office" : "satellite office"}. Press Enter for contact details.`
+                        `${office.name}, ${office.type === "brick" ? "brick and mortar office" : "satellite office"}. Press Enter for contact details.`
                       }
                       onMouseEnter={() => setHoveredPinId(office.id)}
                       onMouseLeave={() => setHoveredPinId(null)}
@@ -701,7 +701,7 @@ const ContactCard = React.forwardRef(function ContactCard(
           {office.manager && (
             <CardRow
               label="Manager"
-              value={`${office.manager}${office.managerTitle ? ` — ${office.managerTitle}` : ""}`}
+              value={`${office.manager}${office.managerTitle ? `, ${office.managerTitle}` : ""}`}
             />
           )}
           {office.services && office.services.length > 0 && (
