@@ -430,7 +430,7 @@ const faqItems = [
           <div aria-hidden="true" class="hidden lg:block absolute top-8 left-16 right-16 h-px bg-slate-700"></div>
           {processSteps.map(step => (
             <li class="text-center">
-              <div class={`w-16 h-16 mx-auto rounded-full flex items-center justify-center ring-4 ring-slate-900 ${step.num === 1 ? "bg-red-700" : "bg-slate-800"}`}>
+              <div class={`relative z-10 w-16 h-16 mx-auto rounded-full flex items-center justify-center ring-4 ring-slate-900 ${step.num === 1 ? "bg-red-700" : "bg-slate-800"}`}>
                 <Icon name={step.icon} class="w-6 h-6 text-white" />
               </div>
               <h3 class="mt-4 text-lg font-bold text-white">{step.title}</h3>
