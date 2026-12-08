@@ -19,7 +19,7 @@ const schemaPayload = [contactPageSchema(), breadcrumbSchema(breadcrumbs)];
 const trustPoints = [
   'Free inspections',
   'No-obligation estimates',
-  'Same-day emergency response',
+  'Same-business-day callback',
   `Serving ${SERVED_STATE_COUNT} states`,
 ];
 
@@ -30,11 +30,11 @@ const faqs = [
   },
   {
     question: "How quickly can you respond to an emergency?",
-    answer: "We deploy emergency response crews from each of our state markets. For active storm damage, tarping response is typically within 48 hours. Call 844-336-PROS for immediate dispatch."
+    answer: "We call or text you back the same business day. For active storm damage, our emergency repair team handles tarping; on-site timing depends on the damage and crew availability, and coverage may vary by region. Call 844-336-PROS."
   },
   {
     question: "Do you provide free inspections?",
-    answer: "Yes — residential inspections are free of charge. For commercial properties, we provide a complimentary initial assessment for projects over 10,000 sq ft."
+    answer: "Yes. Residential inspections are free of charge. For commercial properties, we provide a complimentary initial assessment for projects over 10,000 sq ft."
   },
   {
     question: "What states do you service?",
@@ -45,7 +45,7 @@ const faqs = [
 
 <BaseLayout
   title="Contact Pro Exteriors | 844-336-PROS"
-  description="Talk to a Pro Exteriors specialist. Commercial RFQ, residential inspection, or emergency response — get the right team, fast."
+  description="Talk to a Pro Exteriors specialist. Commercial RFQ, residential inspection, or emergency response, get the right team, fast."
   canonicalPath="/contact/"
   jsonLd={schemaPayload}
 >
@@ -53,7 +53,7 @@ const faqs = [
   <HeroSection
     image="/images/commercial-hero.webp"
     title="Get in Touch"
-    subtitle="Commercial RFQ, residential inspection, service request, or emergency response — reach the right team directly."
+    subtitle="Commercial RFQ, residential inspection, service request, or emergency response, reach the right team directly."
     primaryCta={{ label: "Call 844-336-PROS", href: "tel:+18443367767" }}
   />
 
@@ -90,7 +90,7 @@ const faqs = [
 
         <div class="rounded-2xl border-2 border-[#C22326] bg-[#FCE8E8] p-6">
           <p class="font-bold text-text-primary">Active leak or storm damage?</p>
-          <p class="mt-1 text-sm text-text-secondary">Don't wait on a form — same-day emergency tarping is available.</p>
+          <p class="mt-1 text-sm text-text-secondary">Don't wait on a form. Call, and our emergency repair team can help with tarping.</p>
           <a href="tel:+18443367767" class="mt-4 inline-flex min-h-12 items-center justify-center rounded-md bg-brand-accent px-5 py-3 font-bold text-text-on-brand hover:bg-brand-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2">
             Call the emergency line
           </a>

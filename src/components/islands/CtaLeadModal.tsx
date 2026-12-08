@@ -170,7 +170,7 @@ export default function CtaLeadModal({
   ctaId,
   source,
   heading = "Request your free estimate",
-  subheading = "Tell us a little about your project and we'll be in touch — usually same day.",
+  subheading = "Tell us a little about your project and we'll call or text you back the same business day.",
   collectAddress = true,
   collectNote = true,
   survey = false,

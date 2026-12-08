@@ -2,26 +2,14 @@
  * JSON-LD @graph builder for commercial buyer (money) pages.
  */
 import { organizationSchema } from './Organization';
-import { personSchema } from './Person';
 import { breadcrumbSchema } from './BreadcrumbList';
 import { faqPageSchema } from './FAQPage';
 import { serviceSchema, type AreaServedPlace } from './Service';
 import { webPageSchema } from './WebPage';
 import { localBusinessSchema } from './LocalBusiness';
-import { CHRIS_HUSSEY } from '../people/chris-hussey';
 
 const SITE = 'https://proexteriorsus.com';
 
-export function chrisHusseySchema() {
-  return {
-    ...personSchema({
-      name: CHRIS_HUSSEY.name,
-      jobTitle: CHRIS_HUSSEY.jobTitle,
-      sameAs: [`${SITE}${CHRIS_HUSSEY.profilePath}`],
-    }),
-    '@id': `${SITE}/#chris-hussey`,
-  };
-}
 
 export function imageObjectSchema(
   contentUrl: string,
@@ -67,7 +55,6 @@ export function buildCommercialMoneyPageGraph(input: CommercialMoneyPageGraphInp
 
   const graph: Record<string, unknown>[] = [
     organizationSchema(),
-    chrisHusseySchema(),
     serviceSchema(
       {
         name: input.service.name,

@@ -109,7 +109,7 @@ export default function LeadSurvey({
   ctaId,
   source,
   heading = "Request your free estimate",
-  subheading = "A couple quick taps tell us who to route you to — then a few details. Most requests get a same-day response.",
+  subheading = "A couple quick taps tell us who to route you to, then a few details. We call or text you back the same business day.",
   endpoint = "/api/contact",
 }: LeadSurveyProps) {
   const [step, setStep] = useState(0);

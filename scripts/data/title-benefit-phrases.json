@@ -10,19 +10,19 @@
     "SLA-Backed Maintenance",
     "Single Accountable Roofer",
     "Engineered for Hail Belts",
-    "Same-Week Quote",
+    "Written Line-Item Quote",
     "Fast RFQ Turnaround",
     "Five-Metro Coverage",
     "Built to Spec",
     "Code-Ready Documentation"
   ],
   "residential": [
-    "48-Hour Storm Response",
-    "Free Inspection This Week",
+    "Storm Damage Response",
+    "Free Roof Inspection",
     "Insurance Claim Done Right",
-    "Local Crew, No Storm Chasers",
+    "Local Crews, Local Offices",
     "Lifetime Workmanship Warranty",
-    "Same-Week Repair",
+    "Repair Scheduling",
     "HOA-Approved Replacement",
     "Hail-Belt Specialists",
     "Trusted by DFW Homeowners",
@@ -43,7 +43,7 @@
     "Stop the Contractor Dance",
     "One Visit, Whole Exterior",
     "Trojan Horse Inspection",
-    "48-Hour Whole-Home Audit",
+    "Whole-Home Audit",
     "Single-Crew Convenience"
   ],
   "city-commercial": [
@@ -51,14 +51,14 @@
     "Permit-Aware Crews",
     "Hail-Season Ready",
     "Tenant Operations Protected",
-    "Same-Week Site Visit",
+    "Scheduled Site Visit",
     "Building-Owner First"
   ],
   "city-residential": [
     "Hail-Belt Local Roofer",
     "Subdivision Accountability",
     "Free Roof Inspection",
-    "Same-Week Repair Crew",
+    "Dedicated Repair Crew",
     "HOA-Compliant Materials",
     "Insurance Claim Ally"
   ],
@@ -71,7 +71,7 @@
   ],
   "conversion-endpoint": [
     "Free Quote, No Pressure",
-    "Same-Day Response",
+    "Same-Business-Day Callback",
     "Direct to Project Manager",
     "Local Office Coverage"
   ]

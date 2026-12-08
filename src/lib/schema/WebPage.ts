@@ -21,7 +21,7 @@ export function webPageSchema(params: {
     isPartOf: { '@id': `${SITE}/#website` },
     ...(params.serviceId ? { about: { '@id': params.serviceId } } : {}),
     ...(params.dateModified ? { dateModified: params.dateModified } : {}),
-    author: { '@id': `${SITE}/#chris-hussey` },
-    reviewedBy: { '@id': `${SITE}/#chris-hussey` },
+    author: { '@id': `${SITE}/#organization` },
+    reviewedBy: { '@id': `${SITE}/#organization` },
   };
 }

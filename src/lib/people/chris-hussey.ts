@@ -1,8 +1,11 @@
-/** EEAT author/reviewer for commercial money pages (PR1). */
+/**
+ * EEAT author/reviewer for commercial money pages.
+ * 2026-12-07 (Chris): the byline is the Pro Exteriors team, not a named person.
+ * Schema points author/reviewedBy at the Organization node.
+ */
 export const CHRIS_HUSSEY = {
-  name: 'Chris Hussey',
-  jobTitle: 'Founder & CEO',
-  profilePath: '/about/leadership/',
+  name: 'Pro Exteriors team',
+  profilePath: '/about/',
 } as const;
 
 export const CHRIS_HUSSEY_UPDATED = '2026-11-19';
