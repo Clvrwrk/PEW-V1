@@ -427,7 +427,7 @@ const faqItems = [
           <p class="mt-4 text-base text-slate-400">From the first call to the final walk-through, a Pro Exteriors project team stays with your job.</p>
         </header>
         <ol class="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 relative" role="list">
-          <div aria-hidden="true" class="hidden lg:block absolute top-8 left-16 right-16 h-px bg-slate-700"></div>
+          <div aria-hidden="true" class="hidden lg:block absolute top-8 left-[calc((100%_-_9rem)/8)] right-[calc((100%_-_9rem)/8)] h-px bg-slate-700"></div>
           {processSteps.map(step => (
             <li class="text-center">
               <div class={`relative z-10 w-16 h-16 mx-auto rounded-full flex items-center justify-center ring-4 ring-slate-900 ${step.num === 1 ? "bg-red-700" : "bg-slate-800"}`}>
